@@ -38,7 +38,7 @@ permissions:
 jobs:
   smoke-x86_64:
     name: Smoke (x86_64-unknown-linux-musl)
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -73,7 +73,7 @@ jobs:
 
   smoke-aarch64:
     name: Smoke (aarch64-unknown-linux-musl, emulated)
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -113,7 +113,7 @@ jobs:
   open-pr:
     name: Open PR with reports
     needs: [smoke-x86_64, smoke-aarch64]
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     if: always()
     steps:
       - uses: actions/checkout@v4
