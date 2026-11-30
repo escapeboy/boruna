@@ -29,14 +29,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Linux musl targets run on the project's self-hosted runner
-          # (boruna-runner, Linux X64). Same machine as ci.yml — warm cargo
-          # cache makes these builds <1 min after the first one.
+          # Linux musl targets are built with `cross` on a GitHub-hosted Linux runner.
           - target: x86_64-unknown-linux-musl
-            os: self-hosted
+            os: ubuntu-latest
             use_cross: true
           - target: aarch64-unknown-linux-musl
-            os: self-hosted
+            os: ubuntu-latest
             use_cross: true
           # macOS and Windows run on GitHub-hosted native runners, so every
           # binary is built and linked on the architecture it ships for.

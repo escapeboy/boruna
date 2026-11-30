@@ -3,8 +3,8 @@ name: Bench compare
 # PR-time performance checks, two jobs:
 #
 # - "Bench compare" runs the criterion (wall-clock) benches on the PR base and head on the
-#   self-hosted runner and posts a sticky comment with the deltas. Informational only: on that
-#   shared runner identical code moved by 10-40% between runs, so it no longer fails the job.
+#   GitHub-hosted runner and posts a sticky comment with the deltas. Informational only: on a
+#   shared runner identical code moved by 10-40% between runs, so it does not fail the job.
 # - "Instruction count" runs benches/benches/instructions.rs under Valgrind (Gungraun) on base
 #   and head and fails when a benchmark executes more than 3% more instructions. Instruction
 #   counts do not depend on machine load, so this is the regression gate.
@@ -45,10 +45,10 @@ env:
 
 jobs:
   bench-compare:
-    # Pull requests from forks never run on the self-hosted runner.
+    # A fork PR gets a read-only token and cannot post the sticky comment.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: Bench compare
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     permissions:
       pull-requests: write
       contents: read
@@ -189,8 +189,8 @@ jobs:
               > /dev/null
           fi
 
-      # Wall-clock numbers stay as an informational PR comment only. On the shared self-hosted
-      # runner identical code moved by 10-40% between runs (PRs #90-#96), so they cannot gate a
+      # Wall-clock numbers stay as an informational PR comment only. On a shared runner
+      # identical code moved by 10-40% between runs (PRs #90-#96), so they cannot gate a
       # merge. The "Instruction count" job below is the regression gate.
       - name: Note wall-clock regressions (informational)
         if: steps.cmp.outputs.regressed == 'true'
