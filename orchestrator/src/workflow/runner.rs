@@ -2259,14 +2259,6 @@ impl WorkflowRunner {
         })
     }
 
-    /// Shared step-execution loop. Used by both `run` (no store) and
-    /// `run_persistent` / `resume` (with store).
-    ///
-    /// `already_completed` is the set of step ids whose output is already
-    /// persisted and should NOT be re-executed (resume's skip set).
-    /// `prior_results` carries the StepResult shape for those skipped
-    /// steps so the returned WorkflowRunResult reports them correctly.
-    #[allow(clippy::too_many_arguments)]
     /// Wave-based concurrent step execution. Persistent path only —
     /// the ephemeral [`run`](Self::run) path stays sequential.
     ///
@@ -2796,6 +2788,13 @@ impl WorkflowRunner {
         })
     }
 
+    /// Shared step-execution loop. Used by both `run` (no store) and
+    /// `run_persistent` / `resume` (with store).
+    ///
+    /// `already_completed` is the set of step ids whose output is already
+    /// persisted and should NOT be re-executed (resume's skip set).
+    /// `prior_results` carries the StepResult shape for those skipped
+    /// steps so the returned WorkflowRunResult reports them correctly.
     #[allow(clippy::too_many_arguments)]
     fn execute_steps(
         def: &WorkflowDef,
